@@ -128,16 +128,15 @@ section{padding:0 6vw}
   content:"";display:block;width:34px;height:1px;margin:1.7rem auto;
   background:linear-gradient(90deg,transparent,var(--ouro),transparent);
 }
-.letra{text-align:center;max-width:34ch;margin:clamp(3rem,9vh,6rem) auto}
-.letra p{font-style:italic;color:var(--creme);margin-bottom:.8rem}
-.letra cite{
-  display:block;font-family:var(--sans);font-style:normal;
-  font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;
-  color:var(--ouro);margin-top:1.3rem;
+.letra{text-align:center;max-width:40ch;margin:clamp(3rem,9vh,6rem) auto}
+.letra p{font-style:italic;color:var(--creme);margin-bottom:0}
+.letra .dizia{
+  font-style:normal;font-size:clamp(1rem,1.9vw,1.2rem);
+  color:var(--creme-fraco);margin-bottom:1.6rem;
 }
-.apos-letra{
-  text-align:center;max-width:30ch;margin:0 auto;
-  color:var(--creme);
+.letra .dizia::after{
+  content:"";display:block;width:34px;height:1px;margin:1.6rem auto 0;
+  background:linear-gradient(90deg,transparent,var(--ouro),transparent);
 }
 .fecho{
   text-align:center;max-width:26ch;margin:clamp(3.5rem,10vh,7rem) auto 0;
@@ -280,11 +279,10 @@ section{padding:0 6vw}
       </div>
 
       <blockquote class="letra revela">
-        <p>"te quero demais, minha flor, não deixe esse amor acabar"</p>
-        <cite>Xandinho, Revelação</cite>
+        <p class="dizia">Como já dizia o Xandinho, daquele grupo Revelação:</p>
+        <p>"Te quero demais minha flor, não deixe esse amor acabar;<br>
+        Te juro, Camila, ninguém me amou, do jeito que sabe me amar"</p>
       </blockquote>
-
-      <p class="apos-letra revela">Te juro, Camila: ninguém me amou do jeito que você sabe me amar.</p>
 
       <p class="fecho revela">Se eu pudesse escolher de novo, escolheria você. Hoje, amanhã e em todos os meses que ainda estão por vir.</p>
 
