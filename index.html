@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Três meses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#0a0708;
+  --brasa:#c9564a;
+  --rosa:#e08a86;
+  --ouro:#d8b98a;
+  --creme:#f3e9e2;
+  --creme-fraco:rgba(243,233,226,.62);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--preto);
+  color:var(--creme);
+  font-family:var(--sans);
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* ---------- fundo ---------- */
+.fundo{position:fixed;inset:0;z-index:0;pointer-events:none}
+.fundo .luz{
+  position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;
+  animation:deriva 26s ease-in-out infinite alternate;
+}
+.luz.a{width:60vw;height:60vw;left:-15vw;top:-20vh;background:radial-gradient(circle,rgba(201,86,74,.55),transparent 70%)}
+.luz.b{width:55vw;height:55vw;right:-18vw;top:25vh;background:radial-gradient(circle,rgba(216,185,138,.35),transparent 70%);animation-delay:-9s}
+.luz.c{width:70vw;height:70vw;left:10vw;bottom:-35vh;background:radial-gradient(circle,rgba(224,138,134,.32),transparent 70%);animation-delay:-17s}
+@keyframes deriva{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4vw,-4vh,0) scale(1.15)}}
+.fundo .vinheta{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(10,7,8,.85) 100%)}
+.fundo .grao{
+  position:absolute;inset:-50%;opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:tremor .6s steps(2) infinite;
+}
+@keyframes tremor{0%{transform:translate(0,0)}50%{transform:translate(-2%,1%)}100%{transform:translate(1%,-2%)}}
+
+main{position:relative;z-index:1}
+section{padding:0 6vw}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2.2rem;position:relative}
+.selo{
+  font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--creme-fraco);display:flex;align-items:center;gap:1.1rem;
+}
+.selo::before,.selo::after{content:"";width:clamp(28px,7vw,80px);height:1px;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+.hero h1{
+  font-family:var(--serif);font-weight:300;line-height:.86;
+  font-size:clamp(4.2rem,17vw,15rem);letter-spacing:-.03em;
+  background:linear-gradient(175deg,var(--creme) 30%,var(--rosa) 70%,var(--brasa));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 em{display:block;font-style:italic;font-size:.44em;letter-spacing:.02em;
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--rosa)}
+.contador{display:flex;gap:clamp(1.6rem,5vw,3.6rem);margin-top:.6rem}
+.contador div{display:flex;flex-direction:column;gap:.5rem}
+.contador b{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,5vw,3rem);line-height:1;color:var(--creme)}
+.contador span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--creme-fraco)}
+.rolar{position:absolute;bottom:2.5rem;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--creme-fraco);animation:respira 3s ease-in-out infinite}
+@keyframes respira{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:.9;transform:translateY(6px)}}
+
+/* ---------- galeria coverflow ---------- */
+.galeria{padding-top:14vh;padding-bottom:14vh}
+.titulo{text-align:center;margin-bottom:clamp(2.5rem,7vh,5rem)}
+.titulo span{font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ouro)}
+.titulo h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,7vw,5rem);line-height:1.05;margin-top:.6rem}
+.titulo h2 i{color:var(--rosa)}
+
+.palco{
+  position:relative;height:min(74vh,620px);
+  perspective:1600px;perspective-origin:50% 50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:grab;user-select:none;touch-action:pan-y;
+}
+.palco:active{cursor:grabbing}
+.slide{
+  position:absolute;width:min(46vw,320px);aspect-ratio:3/4;
+  border-radius:4px;overflow:hidden;
+  transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .75s ease,filter .75s ease;
+  box-shadow:0 40px 80px rgba(0,0,0,.65);
+  will-change:transform;
+}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,7,8,.55));opacity:.9}
+.slide:not(.ativo){filter:grayscale(.5) brightness(.55)}
+.controles{display:flex;align-items:center;justify-content:center;gap:2rem;margin-top:2.6rem}
+.controles button{
+  background:none;border:1px solid rgba(243,233,226,.25);color:var(--creme);
+  width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:1rem;
+  transition:border-color .3s,background .3s,transform .3s;
+}
+.controles button:hover{border-color:var(--ouro);background:rgba(216,185,138,.1);transform:scale(1.08)}
+.pontos{display:flex;gap:.55rem;align-items:center}
+.pontos i{width:6px;height:6px;border-radius:50%;background:rgba(243,233,226,.22);transition:background .3s,width .3s;cursor:pointer}
+.pontos i.on{background:var(--rosa);width:22px;border-radius:3px}
+
+/* ---------- carta ---------- */
+.carta{padding-top:4vh;padding-bottom:12vh}
+.corpo{max-width:60ch;margin:0 auto}
+.ato{margin-bottom:clamp(2.6rem,7vh,4.5rem)}
+.saudacao{margin-bottom:2.4rem}
+.carta p{
+  font-family:var(--serif);font-size:clamp(1.18rem,2.2vw,1.5rem);
+  line-height:1.8;color:rgba(243,233,226,.84);margin-bottom:1.5rem;
+}
+.ato:first-child p:nth-child(2)::first-letter{
+  font-family:var(--serif);font-size:3.4em;float:left;line-height:.8;
+  padding:.05em .14em 0 0;color:var(--brasa);
+}
+.destaque{
+  font-family:var(--serif);font-style:italic;text-align:center;
+  font-size:clamp(1.95rem,6vw,3.1rem);line-height:1.28;color:var(--rosa);
+  max-width:22ch;margin:clamp(3rem,9vh,6rem) auto;text-wrap:balance;
+}
+.destaque::before,.destaque::after{
+  content:"";display:block;width:34px;height:1px;margin:1.7rem auto;
+  background:linear-gradient(90deg,transparent,var(--ouro),transparent);
+}
+.letra{text-align:center;max-width:34ch;margin:clamp(3rem,9vh,6rem) auto}
+.letra p{font-style:italic;color:var(--creme);margin-bottom:.8rem}
+.letra cite{
+  display:block;font-family:var(--sans);font-style:normal;
+  font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--ouro);margin-top:1.3rem;
+}
+.apos-letra{
+  text-align:center;max-width:30ch;margin:0 auto;
+  color:var(--creme);
+}
+.fecho{
+  text-align:center;max-width:26ch;margin:clamp(3.5rem,10vh,7rem) auto 0;
+  font-family:var(--serif);font-size:clamp(1.5rem,4.4vw,2.4rem);
+  line-height:1.35;color:var(--creme);text-wrap:balance;
+}
+.assinatura{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.2rem,3vw,1.6rem);
+  text-align:center;color:var(--ouro);margin-top:2.8rem;
+}
+.fim{text-align:center;padding:0 6vw 9vh;font-size:.62rem;letter-spacing:.36em;text-transform:uppercase;color:rgba(243,233,226,.4)}
+
+.revela{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.revela.vis{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .revela{opacity:1;transform:none}
+}
+@media (max-width:640px){
+  .slide{width:70vw}
+  .luz.a{width:130vw;height:130vw;left:-30vw;top:-14vh}
+  .luz.b{width:120vw;height:120vw;right:-40vw;top:28vh}
+  .luz.c{width:140vw;height:140vw;left:-20vw;bottom:-20vh}
+  .fundo .luz{opacity:.62}
+  .contador{gap:1.1rem}
+  .galeria{padding-top:9vh;padding-bottom:9vh}
+  .titulo{margin-bottom:1.8rem}
+  .palco{height:min(52vh,430px)}
+  .controles{margin-top:1.8rem;gap:1.4rem}
+  .carta{padding-bottom:16vh}
+}
+</style>
+</head>
+<body>
+
+<div class="fundo" aria-hidden="true">
+  <div class="luz a"></div><div class="luz b"></div><div class="luz c"></div>
+  <div class="vinheta"></div><div class="grao"></div>
+</div>
+
+<main>
+
+  <section class="hero">
+    <p class="selo">29 de maio de 2026</p>
+    <h1>Três<em>meses</em></h1>
+    <div class="contador" id="contador">
+      <div><b data-k="dias">0</b><span>dias</span></div>
+      <div><b data-k="horas">0</b><span>horas</span></div>
+      <div><b data-k="min">0</b><span>minutos</span></div>
+      <div><b data-k="seg">0</b><span>segundos</span></div>
+    </div>
+    <p class="rolar">role</p>
+  </section>
+
+  <section class="galeria">
+    <div class="titulo revela">
+      <h2>Um pouco de <i>nós</i></h2>
+    </div>
+
+    <div class="palco" id="palco"></div>
+
+    <div class="controles">
+      <button id="ant" aria-label="Foto anterior">&lsaquo;</button>
+      <div class="pontos" id="pontos"></div>
+      <button id="prox" aria-label="Próxima foto">&rsaquo;</button>
+    </div>
+  </section>
+
+  <section class="carta">
+    <div class="corpo">
+
+      <div class="ato revela">
+        <p class="saudacao">Oi, mor. Feliz 3 meses :)</p>
+        <p>Queria te falar algumas coisas, do fundo do meu coração, com muito carinho e sentimento. Vamos do começo, hihi.</p>
+      </div>
+
+      <div class="ato revela">
+        <p>Amor, quando eu te vi a primeira vez, sugerida do Insta kkk, pensei: nossa, que gata. Deixa eu ver. Abri, curiei, e pedi pra seguir. Sem pretensão nenhuma, sem nenhuma ideia do que a gente ia se tornar.</p>
+        <p>E olha pra gente hoje. Brigamos, choramos, xingamos, rimos, se abraçamos, se amamos, mas sempre juntos e se escolhendo.</p>
+        <p>Quero que esse site fique, e seja guardado com carinho, pra daqui uns anos a gente conseguir ver e dar risada de tudo. De como começamos, de como foi o nosso caminho, de tudo, amor.</p>
+      </div>
+
+      <div class="ato revela">
+        <p>Quando você me aceitou, deu um frio na barriga, porque você é MUITO LINDA, e eu sabia que não ia arrumar nada com você. Então por isso tentei kkkkk.</p>
+        <p>Mandei mensagem, todo bobo, sem jeito, falando umas baboseiras, e você riu. Nem era a intenção kkkkkk, mas deu certo. Riu e me disse: "precisa melhorar". Ali eu já falei, vixe, demorô. Se ela tá dando a chance é porque quer me ver melhorar (han, peguei nas entrelinhas, pae).</p>
+        <p>E melhorei. Meu jeitinho, o jeito que eu mostro que te amo, melhorei muita coisa, mor. E o que eu quero é melhorar cada dia mais. Pra você, por nós, pras nossas famílias e futuramente pros nossos filhos.</p>
+      </div>
+
+      <div class="ato revela">
+        <p>Bom, fomos conversando. Eu meio tímido, sem jeito, mas fomos nos conhecendo, trocando elogios, começando a demonstrar. E ali eu vi que existia algo, que poderia existir algo, e que seria incrível. Pelo jeito que você falava, pelo jeitinho que a gente conversava. Sem jogo, sem desinteresse, sem vácuo, sem essas patifaria, sabe.</p>
+        <p>Lembro que eu fui algumas vezes na sinuca com o Vinicius e com o Pedro, e a única coisa que eu conseguia falar era de você. Como você era linda, como me tratava, que eu ia ter você. E isso antes da gente nem ter saído a primeira vez kkkkkk.</p>
+      </div>
+
+      <div class="ato revela">
+        <p>E fomos, seguimos, marcamos um encontro. E de novo, lá vou eu sem jeito, envergonhado, tímido, com medo. Nunca tinha passado por um date de verdade. Mas mesmo com medo, fui. Eu ia perder uma menina linda por medo?</p>
+      </div>
+
+      <p class="destaque revela">Nem que eu suasse igual um porco. Eu ia tentar.</p>
+
+      <div class="ato revela">
+        <p>Cheguei e fiquei falando com o Pedro e com a Ana. E aí, falo com ela? Sabe onde ela tá? Tá chegando? Tô com medo! Tô com vergonha! Será que vai dar certo? kkkkkk um desespero do caralho. Perguntei do carro, perguntei da hora que você disse que saiu, af.</p>
+        <p>Aí você chegou. Toda linda, cheirosa, radiante, com vergonha também, mas com aquele jeitinho de menina. Uma gata. Ali eu tremi, não vou negar. Tive medo até de te cumprimentar. Não sabia nem o que fazer, se eu ajudava, se esperava, se olhava, se elogiava. Não soube o que fazer, mas fiz. Fui, do meu jeitinho, travadinho, mas fui.</p>
+        <p>Fomos pedir a pizza, sentamos bonitinhos, cheios de vergonha. E a coisa mais impactante, a mulher fala pra garçonete, na hora que ela já tava quase indo embora:</p>
+      </div>
+
+      <p class="destaque revela">tei qetishup?</p>
+
+      <div class="ato revela">
+        <p>Comemos, conversamos, nos tocamos. Eu não conseguia parar de olhar como você é linda, mor. Seus traços, seus olhos que consomem, seu sorriso que brilha, seu jeito que abraça. Não conseguia deixar de admirar cada coisinha que você fazia. Cada fala, cada gesto, cada olhada. Tudo. Tudo me impressionou. Tudo em você é lindo, e tudo com você fica lindo, amor.</p>
+        <p>Comemos e eu sugeri de irmos curtir um pouqui, né kkkkk. A princesa aceitou. Fomos num lugar, mor... o cara careca com a bunda enorme, só veio, gente estranha, tudo errado. Errei. Mas consertei, vai.</p>
+      </div>
+
+      <div class="ato revela">
+        <p>Depois fomos no beco, e ali já era. Ali eu me entreguei. Eu via você linda, roubando a cena, e não conseguia pensar em mais nada a não ser você. Sua boca, te beijar, te agarrar, tudo. Não conseguia, confesso.</p>
+        <p>Eu lembro como se fosse ontem. Você me olhando, nós dois de frente, e você colocou a mão no meu peito. Aquilo me abraçou de um jeito, me trouxe um sentimento de que EU tinha que te fazer feliz, EU tinha que ser o seu homem.</p>
+      </div>
+
+      <p class="destaque revela">e ali eu vi que era você</p>
+
+      <div class="ato revela">
+        <p>Você me fez sentir algo que eu nunca senti antes. NUNCA, amor, em nenhuma situação, com um simples toque seu. Isso me impressionou muito. Me senti uma criança, um menino.</p>
+        <p>Dali em diante, meu bem, é só o que eu tento fazer, todos os dias da minha vida. Ser bom pra você, ser melhor, te amar, e te mostrar o QUANTO eu te amo, Camila. Que é demais.</p>
+      </div>
+
+      <div class="ato revela">
+        <p>Depois, na hora de ir embora, você só me mostrava cada vez mais que era você. Que eu podia confiar, e podia amar de novo.</p>
+        <p>Você dormindo encostadinha no meu peitoral 100% malhado, parecendo um neném, e eu me sentindo o Homem-Aranha, protegendo a minha Mary Jane dos perigos noturnos.</p>
+        <p>Af. Ali eu já tava entregue.</p>
+      </div>
+
+      <div class="ato revela">
+        <p>E seguimos, mor. Saímos, comemos, fomos pra festa, baladinha, pagode. Brigamos, nos amamos, nos beijamos, e sempre juntinhos pra carai. É assim que eu quero a gente, mor. Apesar de todos os apesares.</p>
+        <p>Quero dividir muitas sobremesas com você, muitos copos de cachaça, ver muitos filmes, viajar muito, se amar muito, e seguirmos. Pra sempre, até o fim. Eu e você, meu amor.</p>
+      </div>
+
+      <div class="ato revela">
+        <p>Hoje a gente completa 3 meses. E existem muitos vídeos que dizem que em 3 meses você consegue ver se é a sua pessoa ou não.</p>
+        <p>Eu já não tinha dúvida desde o nosso primeiro date. Mas se restava algum resquício de dúvida, amor, ela foi eliminada, extinta, obliterada, pulverizada e incinerada.</p>
+        <p>É você quem eu quero pra minha vida, amor. E essa é uma das poucas coisas que eu digo com certeza na minha vida. É você, e sempre será.</p>
+      </div>
+
+      <blockquote class="letra revela">
+        <p>"te quero demais, minha flor, não deixe esse amor acabar"</p>
+        <cite>Xandinho, Revelação</cite>
+      </blockquote>
+
+      <p class="apos-letra revela">Te juro, Camila: ninguém me amou do jeito que você sabe me amar.</p>
+
+      <p class="fecho revela">Se eu pudesse escolher de novo, escolheria você. Hoje, amanhã e em todos os meses que ainda estão por vir.</p>
+
+      <p class="assinatura revela">seu, Victor</p>
+
+    </div>
+  </section>
+
+  <p class="fim">te amo hoje e sempre, pra sempre</p>
+
+</main>
+
+<script>
+// Data de inicio do namoro. Trocar aqui se estiver errada.
+const INICIO = new Date("2026-05-29T00:00:00");
+
+const contador = document.getElementById("contador");
+function tique(){
+  const d = Math.max(0, Date.now() - INICIO.getTime()) / 1000;
+  const v = {
+    dias: Math.floor(d / 86400),
+    horas: Math.floor(d / 3600) % 24,
+    min: Math.floor(d / 60) % 60,
+    seg: Math.floor(d) % 60
+  };
+  for (const k in v) contador.querySelector('[data-k="' + k + '"]').textContent = String(v[k]).padStart(2, "0");
+}
+tique();
+setInterval(tique, 1000);
+
+const FOTOS = ["img/foto-01.jpg","img/foto-02.jpg","img/foto-03.jpg","img/foto-04.jpg",
+               "img/foto-05.jpg","img/foto-06.jpg","img/foto-07.jpg","img/foto-08.jpg"];
+
+const palco = document.getElementById("palco");
+const pontos = document.getElementById("pontos");
+let atual = 0;
+
+FOTOS.forEach(function(src, i){
+  const s = document.createElement("div");
+  s.className = "slide";
+  s.innerHTML = '<img src="' + src + '" alt="Nós dois, foto ' + (i + 1) + '" loading="lazy">';
+  s.addEventListener("click", function(){ ir(i); });
+  palco.appendChild(s);
+  const p = document.createElement("i");
+  p.addEventListener("click", function(){ ir(i); });
+  pontos.appendChild(p);
+});
+const slides = Array.prototype.slice.call(palco.querySelectorAll(".slide"));
+
+function pintar(){
+  const largura = Math.min(window.innerWidth * 0.46, 320);
+  slides.forEach(function(s, i){
+    const o = i - atual;              // deslocamento em relacao ao centro
+    const a = Math.abs(o);
+    const x = o * largura * 0.56;
+    const rot = o === 0 ? 0 : (o > 0 ? -48 : 48);
+    const z = -a * 190;
+    const escala = o === 0 ? 1.12 : 0.92;
+    s.style.transform = "translateX(" + x + "px) translateZ(" + z + "px) rotateY(" + rot + "deg) scale(" + escala + ")";
+    s.style.opacity = a > 3 ? 0 : 1;
+    s.style.zIndex = 100 - a;
+    s.classList.toggle("ativo", o === 0);
+    pontos.children[i].classList.toggle("on", o === 0);
+  });
+}
+function ir(i){
+  atual = Math.max(0, Math.min(FOTOS.length - 1, i));
+  pintar();
+}
+document.getElementById("ant").onclick = function(){ ir(atual - 1); };
+document.getElementById("prox").onclick = function(){ ir(atual + 1); };
+addEventListener("keydown", function(e){
+  if (e.key === "ArrowLeft") ir(atual - 1);
+  if (e.key === "ArrowRight") ir(atual + 1);
+});
+addEventListener("resize", pintar);
+
+// arrastar com mouse ou dedo
+let x0 = null;
+function pegar(e){ x0 = e.touches ? e.touches[0].clientX : e.clientX; }
+function soltar(e){
+  if (x0 === null) return;
+  const fim = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
+  if (Math.abs(fim - x0) > 45) ir(atual + (fim < x0 ? 1 : -1));
+  x0 = null;
+}
+palco.addEventListener("mousedown", pegar);
+palco.addEventListener("mouseup", soltar);
+palco.addEventListener("touchstart", pegar, {passive:true});
+palco.addEventListener("touchend", soltar);
+
+pintar();
+
+// desliza sozinho, vai e volta em vez de dar salto do fim pro comeco
+const PAUSA = 3000;          // ms entre uma foto e outra
+const ESPERA = 7000;         // ms de folga depois que o Victor mexe na mao
+const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sentido = 1, motor = null, folga = null;
+
+function andar(){
+  if (atual + sentido > FOTOS.length - 1 || atual + sentido < 0) sentido = -sentido;
+  ir(atual + sentido);
+}
+function ligar(){ if (!parado && !motor) motor = setInterval(andar, PAUSA); }
+function desligar(){ clearInterval(motor); motor = null; }
+function respirar(){                       // pausa e volta sozinho depois da folga
+  desligar();
+  clearTimeout(folga);
+  folga = setTimeout(ligar, ESPERA);
+}
+["pointerdown","keydown","wheel"].forEach(function(ev){
+  addEventListener(ev, respirar, {passive:true});
+});
+palco.addEventListener("mouseenter", desligar);
+palco.addEventListener("mouseleave", respirar);
+document.addEventListener("visibilitychange", function(){
+  document.hidden ? desligar() : ligar();
+});
+ligar();
+
+// revelar no scroll
+const olho = new IntersectionObserver(function(es){
+  es.forEach(function(en){ if (en.isIntersecting) en.target.classList.add("vis"); });
+}, {threshold:.2});
+document.querySelectorAll(".revela").forEach(function(el){ olho.observe(el); });
+</script>
+</body>
+</html>
